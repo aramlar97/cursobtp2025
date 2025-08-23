@@ -2,14 +2,22 @@
    xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
    xmlns:core="sap.ui.core"
    displayBlock="true">
-  <Button id="holaDialogoHeader"
-          text="{i18n>showHolaBotonTexto}"
-          icon="sap-icon://action"
-          press=".onShowHello"
-         class="sapUiSmallMarginEnd"></Button>
-  <Input id="nameInput"
-          value="{/recipient/name}"
-          description="Hola {/recipient/name}"
-          valueLiveUpdate="true"
-          width="60%"></Input>
+   <Shell id="idShell" >
+     <App id="idApp">
+      <pages>
+        <Page id="idPage" title="{i18n>appTitle}" titleAlignment="Center">
+          <headerContent>
+             <Button id="helloDialogHeader"
+                    icon="sap-icon://action"
+                    press=".onOpenDialogHeader"
+                    class="sapUiSmallMarginEnd"/>
+          </headerContent>
+           <content>
+            <mvc:XMLView id="idXMLView" viewName="logaligroup.sapui5.view.HolaPanel"/>
+            <mvc:XMLView id="idXMLView2" viewName="logaligroup.sapui5.view.InvoicesList"/>
+            </content>
+        </Page>
+      </pages>
+     </App>
+   </Shell>
 </mvc:View>

@@ -1,0 +1,42 @@
+<mvc:View xmlns:simple="sap.gantt.simple" controllerName="logaligroup.sapui5.controller.InvoicesList"
+          xmlns="sap.m" 
+          xmlns:mvc="sap.ui.core.mvc">
+    <List id="invoiceList"
+          headerText="{i18n>invoicesListTitle}"
+          class="sapUiResponsiveMargin"
+          width="auto"
+          items="{ path: 'invoices>/Invoices',
+                   sorter : {
+                              path : 'ShipperName',
+                              group : true
+                            }
+        }">
+        <headerToolbar>
+          <Toolbar id="idTB">
+             <Title id="titTB" text="{i18n>invoicesListTitle}"/>
+             <ToolbarSpacer id="idTS"/>
+             <SearchField id="idSF" width="50%" search=".onFilterInvoices"/>
+          </Toolbar>
+        </headerToolbar>
+        <items>
+          <ObjectListItem id="idObjLis" 
+                          title="{invoices>Quantity} x {invoices>ProductName}"
+                          number="{ parts : [ {path: 'invoices>ExtendedPrice'},
+                                              {path: 'currency>/usd'}],
+                                    type:'sap.ui.model.type.Currency',
+                                     formatOptions: {
+                                        showMeasure : false
+                                    }}"
+                          numberUnit="{currency>/usd}"
+                          numberState="{= ${invoices>ExtendedPrice} > 50 ? 'Success' : 'Error'}">
+                <firstStatus>
+                   <ObjectStatus id="idOS" 
+                                 text="{ path: 'invoices>Status',
+                                         formatter: '.cformatter.invoiceStatus' }">
+                      
+                   </ObjectStatus>
+                </firstStatus>
+          </ObjectListItem>
+       </items>
+    </List>
+</mvc:View>
