@@ -14,9 +14,20 @@
       "id": "@sap/generator-fiori:basic",
       "version": "1.18.3",
       "toolsId": "6e50291a-be8d-4c42-ae08-c7cfbb39a005"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
     }
   },
-  "sap.ui": {
+    "sap.ui": {
     "technology": "UI5",
     "icons": {
       "icon": "",
@@ -33,12 +44,20 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
+    "rootView": {
+      "viewName": "logaligroup.sapui5.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    },
     "dependencies": {
-      "minUI5Version": "1.138.1",
+      "minUI5Version": "1.95.0",
       "libs": {
+        "sap.ui.core": {},
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.layout": {},
+        "sap.f": {}
       }
     },
     "contentDensities": {
@@ -52,9 +71,18 @@
           "bundleName": "logaligroup.sapui5.i18n.i18n"
         }
       },
-      "invoices":{
-         "type":"sap.ui.model.json.JSONModel",
-         "uri": "Invoices.json"
+      "invoices": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "Invoices.json"
+      },
+      "northwind": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false
+        }
       }
     },
     "resources": {
@@ -67,36 +95,31 @@
     "routing": {
       "config": {
         "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "logaligroup.sapui5.App",
         "controlAggregation": "pages",
         "controlId": "app",
-        "transition": "slide",
-        "type": "View",
-        "viewType": "XML",
-        "path": "logaligroup.sapui5.App",
-        "async": true,
-        "viewPath": "logaligroup.sapui5.App"
+        "clearControlAggregation": false
       },
       "routes": [
         {
-          "name": "Routeview",
-          "pattern": ":?query:",
+          "name": "RouteApp",
+          "pattern": "RouteApp",
           "target": [
-            "Targetview"
+            "TargetApp"
           ]
         }
       ],
       "targets": {
-        "Targetview": {
-          "id": "App",
-          "name": "App"
+        "TargetApp": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "App",
+          "viewName": "logaligroup.sapui5.view.App"
         }
       }
-    },
-    "rootView": {
-      "viewName": "logaligroup.sapui5.view.App",
-      "type": "XML",
-      "id": "App",
-      "async": true
     }
   }
 }

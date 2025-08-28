@@ -5,7 +5,7 @@
           headerText="{i18n>invoicesListTitle}"
           class="sapUiResponsiveMargin"
           width="auto"
-          items="{ path: 'invoices>/Invoices',
+          items="{ path: 'northwind>/Invoices',
                    sorter : {
                               path : 'ShipperName',
                               group : true
@@ -20,23 +20,16 @@
         </headerToolbar>
         <items>
           <ObjectListItem id="idObjLis" 
-                          title="{invoices>Quantity} x {invoices>ProductName}"
-                          number="{ parts : [ {path: 'invoices>ExtendedPrice'},
+                          title="{northwind>Quantity} x {northwind>ProductName}"
+                          number="{ parts : [ {path: 'northwind>ExtendedPrice'},
                                               {path: 'currency>/usd'}],
                                     type:'sap.ui.model.type.Currency',
                                      formatOptions: {
                                         showMeasure : false
                                     }}"
                           numberUnit="{currency>/usd}"
-                          numberState="{= ${invoices>ExtendedPrice} > 50 ? 'Success' : 'Error'}">
-                <firstStatus>
-                   <ObjectStatus id="idOS" 
-                                 text="{ path: 'invoices>Status',
-                                         formatter: '.cformatter.invoiceStatus' }">
-                      
-                   </ObjectStatus>
-                </firstStatus>
-          </ObjectListItem>
+                          numberState="{= ${northwind>ExtendedPrice} > 50 ? 'Success' : 'Error'}">
+         </ObjectListItem>
        </items>
     </List>
 </mvc:View>
